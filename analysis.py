@@ -2,6 +2,7 @@
 Run: python analysis.py --data path/to/extracted_zip
 """
 from pathlib import Path
+from datetime import timedelta
 import argparse, json, sqlite3, gzip, shutil
 import numpy as np
 from contextlib import closing
@@ -97,7 +98,7 @@ def clean(data):
     orders["variable_cm"] = orders.net_revenue-orders.rider_cost-orders.packaging_cost
     # Calendar scaffold, rather than only observed nights; idle store nights remain a ledger expense.
     enabled = stores.loc[stores.night_enabled,["store_id","city"]]
-    dates = pd.DataFrame({"date":pd.date_range(LAUNCH, END-pd.Timedelta(days=1)).strftime("%Y-%m-%d")})
+    dates = pd.DataFrame({"date":[(LAUNCH.date() + timedelta(days=i)).isoformat() for i in range((END.date() - LAUNCH.date()).days)]})
     ledger = enabled.merge(dates,how="cross")
     ledger["week"] = ((pd.to_datetime(ledger.date)-START).dt.days//7+1).astype(int)
     active = orders.loc[orders.night.eq(1)&orders.since_launch.eq(1)]

@@ -98,6 +98,15 @@ Designed a filterable Streamlit dashboard, SQL answer table, CFO recommendation,
 
 The contest allows AI assistance but requires understanding every line and an honest acknowledgement. The contestant should review and test the code personally, replace or expand the AI judgment notes based on their actual work, and submit only when they can truthfully confirm the required statement.
 
+## Live project links
+
+- [Live dashboard](https://zippto-night-owl-anzar.streamlit.app/)
+- [Public repository](https://github.com/Anzar05/zippto-night-owl)
+- [PDF report](https://github.com/Anzar05/zippto-night-owl/blob/main/report/Zippto_Night_Owl_Report.pdf)
+
 ## Verification
 
-Eight reconciliation tests passed in the build environment. The Streamlit import/runtime could not be installed in that environment, so the dashboard UI and public deployment must still be verified on your machine/Streamlit Cloud. No live link has been created yet.
+- All 12 business answers reproduced from the original dataset.
+- 8/8 automated reconciliation tests passed on Windows.
+- Dashboard filters tested locally.
+- Public dashboard deployed and submission links verified in Incognito.
