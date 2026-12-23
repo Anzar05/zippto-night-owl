@@ -1,0 +1,136 @@
+{
+  "q01": [
+    {
+      "delivered_orders": 316981
+    }
+  ],
+  "q02": [
+    {
+      "rank": 1,
+      "city": "Bengaluru",
+      "net_gmv_inr": 32123771.74
+    },
+    {
+      "rank": 2,
+      "city": "Mumbai",
+      "net_gmv_inr": 29164027.49
+    },
+    {
+      "rank": 3,
+      "city": "Gurugram",
+      "net_gmv_inr": 17017372.66
+    },
+    {
+      "rank": 4,
+      "city": "Hyderabad",
+      "net_gmv_inr": 16815852.52
+    }
+  ],
+  "q03": [
+    {
+      "all_orders": 173726,
+      "night_orders": 29343,
+      "night_share_pct": 16.8904
+    }
+  ],
+  "q04": [
+    {
+      "hour_band": "Night",
+      "orders": 29343,
+      "aov_inr": 475.08
+    },
+    {
+      "hour_band": "Day",
+      "orders": 144383,
+      "aov_inr": 575.3
+    }
+  ],
+  "q05": [
+    {
+      "hour_band": "Night",
+      "orders": 29343,
+      "on_time_pct": 80.3122
+    },
+    {
+      "hour_band": "Day",
+      "orders": 144383,
+      "on_time_pct": 66.584
+    }
+  ],
+  "q06": [
+    {
+      "hour_band": "Night",
+      "orders": 29343,
+      "net_revenue": 3336581.57,
+      "rider_cost": 1701894.0,
+      "packaging_cost": 205401.0,
+      "store_cost": 2060800.0,
+      "cm_per_order": -21.52,
+      "cm_refund_adjusted": -24.36
+    },
+    {
+      "hour_band": "Day",
+      "orders": 144383,
+      "net_revenue": 20067264.76,
+      "rider_cost": 5026270.0,
+      "packaging_cost": 1010681.0,
+      "store_cost": 0.0,
+      "cm_per_order": 97.17,
+      "cm_refund_adjusted": 94.88
+    }
+  ],
+  "q07": [
+    {
+      "city": "Hyderabad",
+      "night_orders": 5061,
+      "cm_per_night_order": -52.14
+    }
+  ],
+  "q08": [
+    {
+      "night_customers": 8968,
+      "repeat_customers": 7687,
+      "repeat_pct": 85.7159
+    }
+  ],
+  "q09": [
+    {
+      "hour_band": "Night",
+      "refund_gmv": 378998.28,
+      "gross_gmv": 13940154.26,
+      "refund_pct": 2.7188
+    },
+    {
+      "hour_band": "Day",
+      "refund_gmv": 1503782.75,
+      "gross_gmv": 83063651.18,
+      "refund_pct": 1.8104
+    }
+  ],
+  "q10": [
+    {
+      "duplicate_rows_removed": 3702
+    }
+  ],
+  "q11": [
+    {
+      "raw_utc_rows": 102224
+    }
+  ],
+  "q12": [
+    {
+      "experiment_group": "free_delivery",
+      "assigned_users": 21098,
+      "night_orders": 15754,
+      "orders_per_user": 0.746706,
+      "lift_pct": 14.855
+    },
+    {
+      "experiment_group": "control",
+      "assigned_users": 20902,
+      "night_orders": 13589,
+      "orders_per_user": 0.650129,
+      "lift_pct": null
+    }
+  ]
+}

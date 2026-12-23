@@ -1,0 +1,76 @@
+{
+  "daytime_cohorts": [
+    {
+      "night_user": false,
+      "users": 33032,
+      "pre_day_orders": 3.399128118188423,
+      "post_day_orders": 3.437303221118915,
+      "change": 0.038175102930491644
+    },
+    {
+      "night_user": true,
+      "users": 8968,
+      "pre_day_orders": 3.4539473684210527,
+      "post_day_orders": 3.4391168599464765,
+      "change": -0.014830508474576272
+    }
+  ],
+  "weekly_actual": [
+    {
+      "week": 9,
+      "orders": 3946
+    },
+    {
+      "week": 10,
+      "orders": 3766
+    },
+    {
+      "week": 11,
+      "orders": 3791
+    },
+    {
+      "week": 12,
+      "orders": 3560
+    },
+    {
+      "week": 13,
+      "orders": 3538
+    },
+    {
+      "week": 14,
+      "orders": 3637
+    },
+    {
+      "week": 15,
+      "orders": 3567
+    },
+    {
+      "week": 16,
+      "orders": 3538
+    }
+  ],
+  "backtest_mae": {
+    "last_week": 55.0,
+    "mean_last_4": 89.125
+  },
+  "selected_method": "last_week",
+  "forecast": [
+    {
+      "week": 17,
+      "forecast": 3538.0
+    },
+    {
+      "week": 18,
+      "forecast": 3538.0
+    },
+    {
+      "week": 19,
+      "forecast": 3538.0
+    },
+    {
+      "week": 20,
+      "forecast": 3538.0
+    }
+  ],
+  "forecast_warning": "Only eight launch weeks and four rolling-origin errors; forecasts are directional, not reliable prediction intervals."
+}

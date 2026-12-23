@@ -1,0 +1,13 @@
+test_01_and_02 (test_project.TestProject.test_01_and_02) ... ok
+test_03_04_05_06_09 (test_project.TestProject.test_03_04_05_06_09) ... ok
+test_07_08 (test_project.TestProject.test_07_08) ... ok
+test_10_11_12 (test_project.TestProject.test_10_11_12) ... ok
+test_calendar_reconciles_and_zero_cost (test_project.TestProject.test_calendar_reconciles_and_zero_cost) ... ok
+test_cleaning_reconciles (test_project.TestProject.test_cleaning_reconciles) ... ok
+test_experiment_and_forecast (test_project.TestProject.test_experiment_and_forecast) ... ok
+test_filter_and_drill (test_project.TestProject.test_filter_and_drill) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.382s
+
+OK
