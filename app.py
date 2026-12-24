@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import sqlite3
 import pandas as pd
+from dashboard_charts import city_chart, weekly_chart, hourly_chart
 import streamlit as st
 from dashboard_data import database,load_slice,kpis,drill
 
@@ -40,16 +41,16 @@ with tabs[0]:
         a,b=st.columns(2)
         with a:
             st.subheader("Orders by city")
-            st.bar_chart(orders.groupby("city").size().rename("Orders"))
+            st.altair_chart(city_chart(orders), width="stretch")
         with b:
             st.subheader("Orders by week")
-            st.line_chart(orders.groupby(["week","hour_band"]).size().unstack(fill_value=0))
+            st.altair_chart(weekly_chart(orders, weeks, bands), width="stretch")
         st.subheader("Hourly demand (IST)")
-        st.bar_chart(orders.groupby("hour").size().reindex(range(24),fill_value=0).rename("Orders"))
+        st.altair_chart(hourly_chart(orders), width="stretch")
         dimension=st.selectbox("Drill-down",["city","week","hour","experiment_group","hour_band"])
         second=st.selectbox("Secondary breakdown",["None"]+[x for x in ["city","week","hour","experiment_group","hour_band"] if x!=dimension])
         detail=drill(orders,idle,dimension,None if second=="None" else second)
-        st.dataframe(detail,hide_index=True,use_container_width=True)
+        st.dataframe(detail,hide_index=True,width="stretch")
         st.download_button("Export filtered breakdown",detail.to_csv(index=False),"zippto_filtered.csv","text/csv")
     st.caption("KPIs and drill-down respond to all sidebar filters. On-time = delivered minutes ≤ promised minutes.")
 
@@ -59,8 +60,8 @@ with tabs[1]:
         build=pd.DataFrame({"Component":["Goods margin after discount","Delivery fee","Rider cost","Packaging","Night store cost","Contribution"],
             "INR":[orders.net_revenue.sum()-orders.delivery_fee.sum(),orders.delivery_fee.sum(),-orders.rider_cost.sum(),-orders.packaging_cost.sum(),-orders.store_cost.sum()-idle.idle_cost.sum(),k["cm_total"]]})
         st.bar_chart(build.set_index("Component"))
-        st.dataframe(build,hide_index=True,use_container_width=True)
-        st.dataframe(drill(orders,idle,"city","hour_band"),hide_index=True,use_container_width=True)
+        st.dataframe(build,hide_index=True,width="stretch")
+        st.dataframe(drill(orders,idle,"city","hour_band"),hide_index=True,width="stretch")
     st.caption("Cost sheet: revenue = 22% × (GMV − discount) + delivery fee. Rider rates depend on IST hour. All enabled store-nights appear in the calendar ledger; idle costs are not divided by zero. For a hypothetical idle night, group shares allocate common cost proportionally to assigned users; individual-hour allocation is undefined. Actual dataset: no idle store-nights.")
 
 with tabs[2]:
@@ -70,11 +71,11 @@ with tabs[2]:
     st.metric("Night orders / assigned user lift",f'{e["lift_pct"]:.2f}%')
     st.write("Sample-ratio p-value:",round(e["sample_ratio_p"],4)," | City balance p-value:",round(e["city_balance_p"],4))
     metric=pd.DataFrame.from_dict(e["metrics"],orient="index",columns=["Free delivery","Control","Difference","95% CI low","95% CI high","p-value"])
-    st.dataframe(metric, use_container_width=True)
+    st.dataframe(metric, width="stretch")
     weekly=pd.DataFrame(e["weekly"]).set_index("week")
     st.line_chart(weekly[["free","control"]])
     st.line_chart(weekly[["difference","ci_low","ci_high"]])
-    st.dataframe(weekly,use_container_width=True)
+    st.dataframe(weekly,width="stretch")
     st.write("Delivery-fee implementation check",pd.DataFrame(e["delivery_fee_check"]))
     st.caption("Conversion is at least one delivered night order per assigned user. AOV and CM/order use a customer-clustered ratio delta method; margin/user includes realized allocation of common costs and is not a direct estimate of changing the network's fixed cost.")
 
@@ -85,7 +86,7 @@ with tabs[3]:
     for i,label in enumerate(questions,1):
         q=f"q{i:02}"
         with st.expander(f"{i}. {label}",expanded=i in (1,6,12)):
-            st.dataframe(pd.DataFrame(answers[q]),hide_index=True,use_container_width=True)
+            st.dataframe(pd.DataFrame(answers[q]),hide_index=True,width="stretch")
             st.code((ROOT/"sql"/f"{q}.sql").read_text(),language="sql")
 
 with tabs[4]:
@@ -93,13 +94,13 @@ with tabs[4]:
     audit=get_json("audit")
     flow=pd.DataFrame({"Stage":["Raw rows","Unique transaction IDs","After test exclusion","Delivered orders"],"Rows":[audit["raw_rows"],audit["rows_after_dedup"],audit["rows_after_test_exclusion"],audit["clean_delivered"]]})
     st.bar_chart(flow.set_index("Stage"))
-    st.dataframe(pd.DataFrame([(key,val) for key,val in audit.items() if not isinstance(val,dict)],columns=["Check","Value"]),hide_index=True,use_container_width=True)
+    st.dataframe(pd.DataFrame([(key,str(val)) for key,val in audit.items() if not isinstance(val,dict)],columns=["Check","Value"]),hide_index=True,width="stretch")
     st.caption("Refund events are linked back to delivered parents; cancelled and test transactions do not enter delivered-order KPIs.")
 
 with tabs[5]:
     st.subheader("Bonus analysis")
     b=get_json("bonus")
-    st.dataframe(pd.DataFrame(b["daytime_cohorts"]),hide_index=True,use_container_width=True)
+    st.dataframe(pd.DataFrame(b["daytime_cohorts"]),hide_index=True,width="stretch")
     st.caption("Night vs non-night user comparison is descriptive, not causal: cohorts are defined after launch.")
     forecast=pd.concat([pd.DataFrame(b["weekly_actual"]).set_index("week"),pd.DataFrame(b["forecast"]).set_index("week")]).sort_index()
     st.line_chart(forecast)
