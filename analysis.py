@@ -187,6 +187,16 @@ def experiment(o, users):
     for label,field in [("AOV (INR)","gmv"),("CM / night order (INR)","cm")]:
         out["metrics"][label]=ratio_effect(f,c,field,"orders")
     out["lift_pct"]=100*(f.orders.mean()/c.orders.mean()-1)
+
+    log_ratio = np.log(f.orders.mean() / c.orders.mean())
+    log_se = np.sqrt(
+        f.orders.var(ddof=1) / (len(f) * f.orders.mean()**2)
+        + c.orders.var(ddof=1) / (len(c) * c.orders.mean()**2)
+    )
+    out["frequency_lift_ci_pct"] = [
+        float(100 * (np.exp(log_ratio - 1.96 * log_se) - 1)),
+        float(100 * (np.exp(log_ratio + 1.96 * log_se) - 1))
+    ]
     out["weekly"]=[]
     weekly_matrix=n.groupby(["customer_id","week"]).size().unstack(fill_value=0).reindex(index=u.customer_id,columns=range(9,17),fill_value=0).fillna(0)
     groups=u.experiment_group.to_numpy()

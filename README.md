@@ -107,6 +107,6 @@ The contest allows AI assistance but requires understanding every line and an ho
 ## Verification
 
 - All 12 business answers reproduced from the original dataset.
-- 9/9 automated tests passed on Windows, including dashboard interface and filter validation.
+- 10/10 automated tests passed on Windows, including dashboard interface and filter validation.
 - Dashboard filters tested locally.
 - Public dashboard deployed and submission links verified in Incognito.

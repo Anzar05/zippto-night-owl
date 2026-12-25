@@ -69,6 +69,8 @@ with tabs[2]:
     e=get_json("experiment")
     st.caption("Full randomized assignment cohort, not sidebar-filtered. User-level ITT estimates, including zero-order users.")
     st.metric("Night orders / assigned user lift",f'{e["lift_pct"]:.2f}%')
+    low, high = e["frequency_lift_ci_pct"]
+    st.caption(f"Relative frequency lift 95% CI: {low:.2f}% to {high:.2f}% (customer-level delta method).")
     st.write("Sample-ratio p-value:",round(e["sample_ratio_p"],4)," | City balance p-value:",round(e["city_balance_p"],4))
     metric=pd.DataFrame.from_dict(e["metrics"],orient="index",columns=["Free delivery","Control","Difference","95% CI low","95% CI high","p-value"])
     st.dataframe(metric, width="stretch")

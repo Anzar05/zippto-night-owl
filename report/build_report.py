@@ -1,6 +1,6 @@
 """Render the submission PDF directly from outputs and SQL."""
 from pathlib import Path
-import json, html
+import json, html, math
 import pandas as pd
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
@@ -56,6 +56,10 @@ table(["Evidence","Business implication"],[
 ],[78,100])
 sub("Economics and action")
 night_total=U.loc[U.hour_band.eq("Night"),"total_cm"].sum()
+variable_per_order = (night["net_revenue"] - night["rider_cost"] - night["packaging_cost"]) / night["orders"]
+break_even_orders = math.ceil(night["store_cost"] / variable_per_order)
+required_growth = 100 * (break_even_orders / night["orders"] - 1)
+p(f"Break-even scenario: at the current average variable contribution of INR {variable_per_order:.2f}, approximately {break_even_orders:,} night orders are required to cover scheduled store costs ({required_growth:.1f}% above observed demand). This assumes unchanged prices, cost and order mix.")
 p(f"The eight-week night channel lost about <b>INR {abs(night_total):,.0f}</b> in contribution after INR {A['store_cost_total']:,.0f} of store-night expense. Bengaluru is closest to break-even (INR -1.77/order); Hyderabad is worst (INR -52.14/order).")
 p("Pilot one city/store configuration at a time. Track contribution per assigned user, refund-adjusted contribution, incremental orders and on-time service. Use randomized or staggered tests of pricing and narrower coverage; stop if contribution remains negative.")
 sub("Risks and guardrails")
@@ -136,6 +140,8 @@ table(["Randomization check","Result","Interpretation"],[
  ("Prelaunch orders/user",f"Free {E['pre_order_balance'][0]:.3f}; control {E['pre_order_balance'][1]:.3f}; p={E['pre_order_balance'][5]:.3f}","Comparable pre-period activity; balance tests do not prove randomization.")
 ],[49,64,65])
 sub("Effect estimates (free minus control)")
+low, high = E["frequency_lift_ci_pct"]
+p(f"Relative frequency lift: {E['lift_pct']:.2f}% (95% CI {low:.2f}% to {high:.2f}%, customer-level log-ratio delta method).")
 rows=[]
 for metric,v in E["metrics"].items():
     scale=100 if metric.startswith("Conversion") else 1

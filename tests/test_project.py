@@ -85,4 +85,32 @@ class TestProject(unittest.TestCase):
         self.assertEqual(len(e["weekly"]),8)
         self.assertEqual(len(json.loads((OUT/"bonus.json").read_text())["forecast"]),4)
 
+    def test_frequency_lift_interval(self):
+        import math
+
+        with closing(sqlite3.connect(self.db)) as conn:
+            users = pd.read_sql_query(
+                "SELECT customer_id, experiment_group FROM users", conn
+            )
+
+        users["orders"] = users.customer_id.map(
+            self.n.groupby("customer_id").size()
+        ).fillna(0)
+
+        f = users.loc[users.experiment_group.eq("free_delivery"), "orders"]
+        c = users.loc[users.experiment_group.eq("control"), "orders"]
+
+        ratio = f.mean() / c.mean()
+        se = math.sqrt(
+            f.var(ddof=1) / (len(f) * f.mean()**2)
+            + c.var(ddof=1) / (len(c) * c.mean()**2)
+        )
+
+        e = json.loads((OUT/"experiment.json").read_text())
+        low, high = e["frequency_lift_ci_pct"]
+
+        self.assertAlmostEqual(low, 100*(ratio*math.exp(-1.96*se)-1), places=6)
+        self.assertAlmostEqual(high, 100*(ratio*math.exp(1.96*se)-1), places=6)
+        self.assertTrue(low < e["lift_pct"] < high)
+
 if __name__=="__main__": unittest.main()
