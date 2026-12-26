@@ -1,3 +1,5 @@
+test_dashboard_and_filters (test_dashboard_ui.TestDashboardUI.test_dashboard_and_filters) ... 2026-12-26 11:51:58.228 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
 test_01_and_02 (test_project.TestProject.test_01_and_02) ... ok
 test_03_04_05_06_09 (test_project.TestProject.test_03_04_05_06_09) ... ok
 test_07_08 (test_project.TestProject.test_07_08) ... ok
@@ -6,8 +8,11 @@ test_calendar_reconciles_and_zero_cost (test_project.TestProject.test_calendar_r
 test_cleaning_reconciles (test_project.TestProject.test_cleaning_reconciles) ... ok
 test_experiment_and_forecast (test_project.TestProject.test_experiment_and_forecast) ... ok
 test_filter_and_drill (test_project.TestProject.test_filter_and_drill) ... ok
+test_frequency_lift_interval (test_project.TestProject.test_frequency_lift_interval) ... ok
+test_deployment_database_integrity (test_reproducibility.TestReproducibility.test_deployment_database_integrity) ... ok
+test_deterministic_compression (test_reproducibility.TestReproducibility.test_deterministic_compression) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 3.382s
+Ran 12 tests in 5.812s
 
 OK

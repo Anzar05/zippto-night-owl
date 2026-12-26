@@ -233,6 +233,20 @@ def bonus(o,users):
             "forecast_warning":"Only eight launch weeks and four rolling-origin errors; forecasts are directional, not reliable prediction intervals."}
 
 
+
+def write_database_archive(db, archive):
+    """Compress identical database contents reproducibly."""
+    with db.open("rb") as src, archive.open("wb") as raw:
+        with gzip.GzipFile(
+            filename="",
+            mode="wb",
+            fileobj=raw,
+            compresslevel=6,
+            mtime=0
+        ) as dst:
+            shutil.copyfileobj(src, dst)
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--data",type=Path,required=True)
@@ -254,7 +268,7 @@ def main():
         city_hour.to_csv(out/"unit_economics.csv",index=False)
     for name,obj in [("audit",audit),("answers",answers),("experiment",experiment(o,u)),("bonus",bonus(o,u))]:
         (out/(name+".json")).write_text(json.dumps(obj,indent=2,allow_nan=False,default=lambda x:x.item() if hasattr(x,"item") else str(x)))
-    with db.open("rb") as src,gzip.open(out/"zippto.sqlite.gz","wb",compresslevel=6) as dst: shutil.copyfileobj(src,dst)
+    write_database_archive(db, out/"zippto.sqlite.gz")
     print(json.dumps(audit,indent=2,default=str))
     print("Answers:",json.dumps(answers,indent=2,default=str))
 
